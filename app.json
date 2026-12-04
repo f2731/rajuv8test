@@ -1,0 +1,38 @@
+{
+  "name": "Kaif-Auto-Forward-Bot",
+  "description": "WhatsApp Bot with Auto Forward & MongoDB Session",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "kaif",
+    "mongodb"
+  ],
+  "repository": "",
+  "logo": "https://i.ibb.co/d6bLQ7y/whatsapp-logo.png",
+  "success_url": "/",
+  "stack": "heroku-22",
+  "env": {
+    "SESSION_ID": {
+      "description": "Unique session ID for your bot",
+      "required": true
+    },
+    "MONGODB_URI": {
+      "description": "MongoDB Atlas connection URI used for persistent WhatsApp auth and settings",
+      "required": true
+    },
+    "FORWARD_CONCURRENCY": {
+      "description": "Concurrent forwarding deliveries (1-5; recommended 3)",
+      "value": "3",
+      "required": false
+    },
+    "ADVANCED_MAPPING": {
+      "description": "Source:Target:document,image,video,album rules separated by semicolons",
+      "required": true
+    }
+  },
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ]
+}
